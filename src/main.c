@@ -44,8 +44,16 @@ static void print_usage(FILE* stream) {
     fprintf(stream, "When run without arguments, starts the game selector.\n");
 }
 
+static void print_lua_error(const char* message, const char* traceback) {
+    fprintf(stderr, "[TinyBit] Lua error: %s\n", message);
+    if (traceback) {
+        fprintf(stderr, "%s\n", traceback);
+    }
+}
+
 static void register_callbacks() {
     tinybit_log_cb(printf);
+    tinybit_error_cb(print_lua_error);
     tinybit_gamecount_cb(count_games);
     tinybit_gameload_cb(load_game_by_index);
     tinybit_render_cb(render_frame);
