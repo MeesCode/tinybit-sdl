@@ -56,9 +56,13 @@ cmake --build .
 ./build/tinybit
 ```
 
+The selector lists the cartridges in `games/`, a submodule with the shared
+games ([tinybit-games](https://github.com/MeesCode/tinybit-games)). Get the
+latest with `git submodule update --remote games`.
+
 #### Play a Specific Game
 ```bash
-./build/tinybit games/flappy.tb.png
+./build/tinybit games/Flappy_Bird.tb.png
 ```
 
 #### Create a Cartridge
