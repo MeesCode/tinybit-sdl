@@ -32,8 +32,8 @@ SDL2 development libraries are included in the repository.
 
 1. Clone the repository with submodules:
 ```bash
-git clone --recursive https://github.com/your-repo/TinyBit.git
-cd TinyBit
+git clone --recursive https://github.com/MeesCode/tinybit-sdl.git
+cd tinybit-sdl
 ```
 
 2. If you forgot `--recursive`, initialize submodules:

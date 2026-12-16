@@ -4,7 +4,7 @@
 #define MyAppName "TinyBit"
 #define MyAppVersion "0.1"
 #define MyAppPublisher "Mees Brinkhuis"
-#define MyAppURL "https://github.com/MeesCode/TinyBit"
+#define MyAppURL "https://github.com/MeesCode/tinybit-sdl"
 #define MyAppExeName "TinyBit.exe"
 #define MyAppAssocName MyAppName + " Game"
 #define MyAppAssocExt ".tb.png"
