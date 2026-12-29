@@ -51,8 +51,13 @@ static void print_lua_error(const char* message, const char* traceback) {
     }
 }
 
+// Engine log messages are plain text, not format strings
+static void log_message(const char* message) {
+    fputs(message, stdout);
+}
+
 static void register_callbacks() {
-    tinybit_log_cb(printf);
+    tinybit_log_cb(log_message);
     tinybit_error_cb(print_lua_error);
     tinybit_gamecount_cb(count_games);
     tinybit_gameload_cb(load_game_by_index);

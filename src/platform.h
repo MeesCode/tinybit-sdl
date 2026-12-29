@@ -10,7 +10,7 @@ void render_frame();
 void audio_init();
 void audio_cleanup();
 void audio_queue_frame();
-long get_ticks_ms();
+int get_ticks_ms();
 void play_game();
 
 #endif

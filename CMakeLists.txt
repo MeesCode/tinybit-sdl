@@ -34,7 +34,9 @@ if(WIN32)
     target_link_libraries(tinybit PRIVATE SDL2::SDL2 SDL2::SDL2main SDL2_image::SDL2_image)
 else()
     target_include_directories(tinybit PRIVATE ${SDL2_INCLUDE_DIRS} ${SDL2_IMAGE_INCLUDE_DIRS})
-    target_link_libraries(tinybit PRIVATE ${SDL2_LIBRARIES} ${SDL2_IMAGE_LIBRARIES} m)
+    # *_LINK_LIBRARIES are full paths, so this also works when SDL2 is outside the
+    # default linker path (e.g. Homebrew on macOS)
+    target_link_libraries(tinybit PRIVATE ${SDL2_LINK_LIBRARIES} ${SDL2_IMAGE_LINK_LIBRARIES} m)
 endif()
 
 # --- Copy assets to build directory ---

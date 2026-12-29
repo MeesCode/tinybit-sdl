@@ -111,7 +111,7 @@ void audio_queue_frame() {
     }
 }
 
-long get_ticks_ms() {
+int get_ticks_ms() {
     #ifdef _POSIX_C_SOURCE
         struct timespec current_time;
         clock_gettime(CLOCK_MONOTONIC, &current_time);
