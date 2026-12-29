@@ -10,7 +10,6 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdint.h>
-#include <time.h>
 
 #include "tinybit/tinybit.h"
 #include "platform.h"
@@ -20,12 +19,6 @@ static SDL_Window* window;
 static SDL_Texture* render_target;
 static SDL_AudioDeviceID audio_device = 0;
 static bool game_running = true;
-
-#ifdef _POSIX_C_SOURCE
-static struct timespec start_time = { 0, 0 };
-#else
-static clock_t start_time = 0;
-#endif
 
 void handle_input() {
     SDL_Event event;
@@ -111,30 +104,11 @@ void audio_queue_frame() {
     }
 }
 
+// Real time in milliseconds since SDL started. (clock(), used before on
+// platforms without _POSIX_C_SOURCE such as macOS, counts CPU time instead,
+// which barely advances while a frame waits, so millis() and sleep() ran slow.)
 int get_ticks_ms() {
-    #ifdef _POSIX_C_SOURCE
-        struct timespec current_time;
-        clock_gettime(CLOCK_MONOTONIC, &current_time);
-
-        if (start_time.tv_sec == 0 && start_time.tv_nsec == 0) {
-            start_time = current_time;
-            return 0;
-        }
-
-        long elapsed_sec = current_time.tv_sec - start_time.tv_sec;
-        long elapsed_nsec = current_time.tv_nsec - start_time.tv_nsec;
-
-        return (elapsed_sec * 1000) + (elapsed_nsec / 1000000);
-    #else
-        clock_t current_time = clock();
-
-        if (start_time == 0) {
-            start_time = current_time;
-            return 0;
-        }
-
-        return (current_time - start_time) * 1000 / CLOCKS_PER_SEC;
-    #endif
+    return (int)SDL_GetTicks();
 }
 
 void play_game() {

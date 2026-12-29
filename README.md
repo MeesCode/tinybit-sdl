@@ -95,29 +95,31 @@ latest with `git submodule update --remote games`.
 
 ### Graphics
 
-- `cls()` - Clear the display
-- `sprite(sx, sy, sw, sh, dx, dy, dw, dh [, rotation])` - Draw sprite with optional rotation
+- `cls([color])` - Clear the display, or fill it with a color
+- `camera(x, y)` - Offset everything drawn afterwards (sprites, shapes, pixels, text) by (x, y); `camera()` resets it to (0, 0)
+- `sprite(n, x, y)` - Draw the n-th 8x8 spritesheet cell at (x, y) (n = row * 16 + col, 0-255)
+- `sprite(sx, sy, sw, sh, dx, dy, dw, dh [, rotation])` - Draw a spritesheet region with optional rotation
 - `duplicate(sx, sy, sw, sh, dx, dy, dw, dh [, rotation])` - Copy display region
 - `rect(x, y, w, h)` - Draw rectangle
 - `oval(x, y, w, h)` - Draw oval
 - `line(x1, y1, x2, y2)` - Draw line
-
-#### Polygon Drawing
-- `poly_add(x, y)` - Add vertex to polygon
-- `poly_clear()` - Clear polygon vertices
-- `draw_polygon()` - Draw filled polygon with current vertices
+- `poly(x1, y1, x2, y2, x3, y3, ...)` - Draw polygon (up to 32 points)
+- `pset(x, y, color)` / `pget(x, y)` - Set / get a display pixel
+- `sset(x, y, color)` / `sget(x, y)` - Set / get a spritesheet pixel
 
 #### Colors and Styles
 
-Colors are packed RGBA8888 values. Use the color helper functions to create them:
+Colors are packed 16-bit RGBA4444 values (16 levels per channel). Use the color helper functions or the palette constants to create them:
 
 - `fill(color)` - Set fill color
-- `stroke(width, color)` - Set stroke width and color
+- `stroke(width [, color])` - Set stroke width and color, or only the width (keeping the current color)
 - `text(color)` - Set text color
-- `rgba(r, g, b, a)` - Create color from RGBA (0-255 per channel)
-- `rgb(r, g, b)` - Create color from RGB (alpha defaults to 255)
-- `hsb(h, s, b)` - Create color from HSB (0-255 per component)
-- `hsba(h, s, b, a)` - Create color from HSBA (0-255 per component)
+- `rgb(r, g, b [, a])` or `rgb(0xRRGGBBAA)` - Create color from RGB(A) (0-255 per channel, alpha defaults to 255; hex always has 8 digits)
+- `hsb(h, s, b [, a])` or `hsb(0xHHSSBBAA)` - Create color from HSB(A) (0-255 per component, alpha defaults to 255)
+- `torgb(color)` / `tohsb(color)` - Split a color into r, g, b, a / h, s, b, a (0-255)
+- `alpha(color, a)` - The same color with its alpha replaced (0-255)
+- `BLACK`, `DARK_BLUE`, ... `LIGHT_PEACH` - The 16 palette colors as constants
+- `TRANSPARENT` - Fully transparent color: nothing is drawn
 
 ### Text
 - `cursor(x, y)` - Set text cursor position
